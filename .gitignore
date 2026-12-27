@@ -1,0 +1,11 @@
+.godot/
+*.blend1
+*.tmp
+*.import
+*.uid
+__pycache__/
+logs/
+art/data/osm/
+art/generated/
+assets/tiles/*.glb
+assets/kit/*.glb

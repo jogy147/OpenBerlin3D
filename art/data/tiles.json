@@ -1,0 +1,413 @@
+{
+  "origin": [
+    52.57,
+    13.33
+  ],
+  "tile_size_m": 1000,
+  "grid_bounds": {
+    "min_x": -3,
+    "max_x": 5,
+    "min_y": -6,
+    "max_y": 2
+  },
+  "default_spawn_tile": "tegel",
+  "description": "Contiguous 33-tile (33 km²) Berlin open-world map: Alt-Tegel through Reinickendorf, Wedding, Moabit, Hauptbahnhof and Mitte (Brandenburger Tor, Friedrichstraße, Hackescher Markt), OSM ODbL.",
+  "tiles": [
+    {
+      "id": "tegel",
+      "name": "Alt-Tegel (U6)",
+      "grid": [
+        -3,
+        2
+      ],
+      "center": [
+        52.58798640727449,
+        13.285610432941384
+      ]
+    },
+    {
+      "id": "tegel_ost",
+      "name": "Tegel-Ost / Borsigwalde",
+      "grid": [
+        -2,
+        2
+      ],
+      "center": [
+        52.58798640727449,
+        13.300406955294255
+      ]
+    },
+    {
+      "id": "wittenau",
+      "name": "Wittenau",
+      "grid": [
+        -1,
+        2
+      ],
+      "center": [
+        52.58798640727449,
+        13.315203477647128
+      ]
+    },
+    {
+      "id": "wilhelmsruh_west",
+      "name": "Wittenau-Ost / Wilhelmsruh",
+      "grid": [
+        0,
+        2
+      ],
+      "center": [
+        52.58798640727449,
+        13.33
+      ]
+    },
+    {
+      "id": "tegel_sued",
+      "name": "Tegel Süd / Hafen",
+      "grid": [
+        -3,
+        1
+      ],
+      "center": [
+        52.578993203637246,
+        13.285610432941384
+      ]
+    },
+    {
+      "id": "borsig",
+      "name": "Borsigwerke / Holzhauser Str. (U6)",
+      "grid": [
+        -2,
+        1
+      ],
+      "center": [
+        52.578993203637246,
+        13.300406955294255
+      ]
+    },
+    {
+      "id": "eichborndamm",
+      "name": "Eichborndamm / Reinickendorf",
+      "grid": [
+        -1,
+        1
+      ],
+      "center": [
+        52.578993203637246,
+        13.315203477647128
+      ]
+    },
+    {
+      "id": "alt_reinickendorf",
+      "name": "Alt-Reinickendorf",
+      "grid": [
+        0,
+        1
+      ],
+      "center": [
+        52.578993203637246,
+        13.33
+      ]
+    },
+    {
+      "id": "tegel_kanal",
+      "name": "Tegel-Kanal / Saatwinkel",
+      "grid": [
+        -3,
+        0
+      ],
+      "center": [
+        52.57,
+        13.285610432941384
+      ]
+    },
+    {
+      "id": "holzhauser_sued",
+      "name": "Holzhauser Süd / Otisstraße (U6)",
+      "grid": [
+        -2,
+        0
+      ],
+      "center": [
+        52.57,
+        13.300406955294255
+      ]
+    },
+    {
+      "id": "scharnweber",
+      "name": "Scharnweberstraße (U6)",
+      "grid": [
+        -1,
+        0
+      ],
+      "center": [
+        52.57,
+        13.315203477647128
+      ]
+    },
+    {
+      "id": "residenzstrasse",
+      "name": "Residenzstraße / Schäfersee",
+      "grid": [
+        0,
+        0
+      ],
+      "center": [
+        52.57,
+        13.33
+      ]
+    },
+    {
+      "id": "jungfernheide",
+      "name": "Jungfernheide-Nord",
+      "grid": [
+        -3,
+        -1
+      ],
+      "center": [
+        52.561006796362754,
+        13.285610432941384
+      ]
+    },
+    {
+      "id": "tegel_suedfeld",
+      "name": "Tegel Süd / Urban Tech",
+      "grid": [
+        -2,
+        -1
+      ],
+      "center": [
+        52.561006796362754,
+        13.300406955294255
+      ]
+    },
+    {
+      "id": "scharnweber_sued",
+      "name": "Scharnweber Süd / Rehberge",
+      "grid": [
+        -1,
+        -1
+      ],
+      "center": [
+        52.561006796362754,
+        13.315203477647128
+      ]
+    },
+    {
+      "id": "kurt_schumacher",
+      "name": "Kurt-Schumacher-Platz (U6)",
+      "grid": [
+        0,
+        -1
+      ],
+      "center": [
+        52.561006796362754,
+        13.33
+      ]
+    },
+    {
+      "id": "afrikanische_str",
+      "name": "Afrikanische Str. / Rehberge (U6)",
+      "grid": [
+        1,
+        -1
+      ],
+      "center": [
+        52.561006796362754,
+        13.344796522352873
+      ]
+    },
+    {
+      "id": "rehberge",
+      "name": "Saatwinkler Damm / Plötzensee",
+      "grid": [
+        -1,
+        -2
+      ],
+      "center": [
+        52.55201359272551,
+        13.315203477647128
+      ]
+    },
+    {
+      "id": "seestrasse",
+      "name": "Volkspark Rehberge / Seestraße-West",
+      "grid": [
+        0,
+        -2
+      ],
+      "center": [
+        52.55201359272551,
+        13.33
+      ]
+    },
+    {
+      "id": "muellerstrasse",
+      "name": "Müllerstraße / U6 Seestraße",
+      "grid": [
+        1,
+        -2
+      ],
+      "center": [
+        52.55201359272551,
+        13.344796522352873
+      ]
+    },
+    {
+      "id": "osloer_strasse",
+      "name": "Osloer Straße / Wedding-Nord",
+      "grid": [
+        2,
+        -2
+      ],
+      "center": [
+        52.55201359272551,
+        13.359593044705745
+      ]
+    },
+    {
+      "id": "virchow_klinikum",
+      "name": "Virchow-Klinikum / Nordufer",
+      "grid": [
+        0,
+        -3
+      ],
+      "center": [
+        52.54302038908826,
+        13.33
+      ]
+    },
+    {
+      "id": "leopoldplatz",
+      "name": "Leopoldplatz / Müllerstraße (U6)",
+      "grid": [
+        1,
+        -3
+      ],
+      "center": [
+        52.54302038908826,
+        13.344796522352873
+      ]
+    },
+    {
+      "id": "wedding_mitte",
+      "name": "Wedding / Reinickendorfer Str. (U6)",
+      "grid": [
+        2,
+        -3
+      ],
+      "center": [
+        52.54302038908826,
+        13.359593044705745
+      ]
+    },
+    {
+      "id": "moabit_hbf_nord",
+      "name": "Moabit / Hauptbahnhof-West",
+      "grid": [
+        2,
+        -4
+      ],
+      "center": [
+        52.534,
+        13.359592
+      ]
+    },
+    {
+      "id": "invalidenpark",
+      "name": "Invalidenpark / Nordbahnhof-West",
+      "grid": [
+        3,
+        -4
+      ],
+      "center": [
+        52.534,
+        13.374388
+      ]
+    },
+    {
+      "id": "nordbahnhof",
+      "name": "Nordbahnhof / Chausseestraße",
+      "grid": [
+        4,
+        -4
+      ],
+      "center": [
+        52.534,
+        13.389184
+      ]
+    },
+    {
+      "id": "hauptbahnhof",
+      "name": "Hauptbahnhof / Spreebogen",
+      "grid": [
+        2,
+        -5
+      ],
+      "center": [
+        52.525,
+        13.359592
+      ]
+    },
+    {
+      "id": "mitte_west",
+      "name": "Mitte-West / Friedrichstraße",
+      "grid": [
+        3,
+        -5
+      ],
+      "center": [
+        52.525,
+        13.374388
+      ]
+    },
+    {
+      "id": "oranienburger_tor",
+      "name": "Oranienburger Tor / Friedrichstraße Nord",
+      "grid": [
+        4,
+        -5
+      ],
+      "center": [
+        52.525,
+        13.389184
+      ]
+    },
+    {
+      "id": "hackescher_markt",
+      "name": "Hackescher Markt / Mitte-Ost",
+      "grid": [
+        5,
+        -5
+      ],
+      "center": [
+        52.525,
+        13.40398
+      ]
+    },
+    {
+      "id": "brandenburger_tor",
+      "name": "Brandenburger Tor / Tiergarten-Nord",
+      "grid": [
+        3,
+        -6
+      ],
+      "center": [
+        52.516,
+        13.374388
+      ]
+    },
+    {
+      "id": "gendarmenmarkt",
+      "name": "Gendarmenmarkt / Friedrichstraße Süd",
+      "grid": [
+        4,
+        -6
+      ],
+      "center": [
+        52.516,
+        13.389184
+      ]
+    }
+  ]
+}
