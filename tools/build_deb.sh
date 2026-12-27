@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds a self-contained Debian/Ubuntu .deb package for OpenBerlin3D 0.5.0 (amd64)
+# Builds a self-contained Debian/Ubuntu .deb package for OpenBerlin3D 0.5.1 (amd64)
 # including all 33 Berlin OSM tiles, 9 vehicles (incl. U6 SEV bus), 11 street/Baustellen props,
 # enterable buildings, procedural audio, GTA IV graphics & LAN/Online Multiplayer!
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 OUT_DIR="$(cd "$PROJECT_DIR/.." && pwd)"
-VERSION="0.5.0+berlin.1"
+VERSION="0.5.1+berlin.1"
 PKG_NAME="openberlin3d_${VERSION}_amd64.deb"
 BASE_DEB="$OUT_DIR/openberlin3d_0.1.0+berlin.1_amd64.deb"
 WORK="$(mktemp -d /tmp/openberlin3d-deb.XXXXXX)"
@@ -100,8 +100,10 @@ EOF
 chmod 0644 "$WORK/usr/share/doc/openberlin3d/copyright"
 
 cat <<'EOF' | gzip -9n > "$WORK/usr/share/doc/openberlin3d/changelog.gz"
-openberlin3d (0.5.0+berlin.1) unstable; urgency=medium
+openberlin3d (0.5.1+berlin.1) unstable; urgency=medium
 
+  * Bakery entrance is a real storefront; clerk sells goods via talk menu.
+  * Weapons: knife (shop), pistol & ammo (black market), Y to switch weapons.
   * 33 real Berlin OSM tiles: Mitte-Korridor (Hauptbahnhof, Friedrichstraße,
     Brandenburger Tor, Gendarmenmarkt, Hackescher Markt) added.
   * NPC dialogue: passants, mission contacts and shop clerks (keys 1-4 / mouse).

@@ -1004,19 +1004,7 @@ func _create_beacon(pos: Vector3, col: Color, radius: float, with_arch: bool, si
 		arch.material_override = mat
 		root.add_child(arch)
 	else:
-		var door := MeshInstance3D.new()
-		var db := BoxMesh.new()
-		db.size = Vector3(1.9, 2.75, 0.25)
-		door.mesh = db
-		door.position = Vector3(0, 1.38, 0)
-		var dmat := StandardMaterial3D.new()
-		dmat.albedo_color = Color(col.r, col.g, col.b, 0.30)
-		dmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		dmat.emission_enabled = true
-		dmat.emission = col
-		dmat.emission_energy_multiplier = 1.4
-		door.material_override = dmat
-		root.add_child(door)
+		_build_storefront(root, col)
 
 	# Large illuminated 3D Storefront Signboard right above the entrance!
 	if not sign_key.is_empty() and sign_mats.has(sign_key):
@@ -1032,7 +1020,8 @@ func _create_beacon(pos: Vector3, col: Color, radius: float, with_arch: bool, si
 
 		var qm := QuadMesh.new()
 		qm.size = Vector2(4.0, 1.44)
-		for z_off in [0.10, -0.10]:
+		var zq := 0.10 if with_arch else 0.34
+		for z_off in [zq, -zq]:
 			var face := MeshInstance3D.new()
 			face.mesh = qm
 			face.position = Vector3(0, sign_y, z_off)
@@ -1042,6 +1031,47 @@ func _create_beacon(pos: Vector3, col: Color, radius: float, with_arch: bool, si
 			face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			root.add_child(face)
 	add_child(root)
+
+func _build_storefront(root: Node3D, col: Color) -> void:
+	## Ladenfront statt Glaskasten: Fassade mit Pfeilern, Schaufenstern, Tür und Kollision.
+	var W := 7.0
+	var H := 4.6
+	var D := 0.6
+	var mat_wall := StandardMaterial3D.new()
+	mat_wall.albedo_color = Color(0.86, 0.80, 0.70)
+	mat_wall.roughness = 0.9
+	var mat_trim := StandardMaterial3D.new()
+	mat_trim.albedo_color = Color(0.22, 0.20, 0.18)
+	mat_trim.roughness = 0.6
+	var mat_glass := StandardMaterial3D.new()
+	mat_glass.albedo_color = Color(col.r, col.g, col.b, 0.40)
+	mat_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_glass.emission_enabled = true
+	mat_glass.emission = col
+	mat_glass.emission_energy_multiplier = 0.9
+	# Pfeiler links & rechts, Sturz über der Tür (mit Kollision)
+	_storefront_box(root, "PierL", Vector3(-2.225, H * 0.5, 0.0), Vector3(2.55, H, D), mat_wall, true)
+	_storefront_box(root, "PierR", Vector3(2.225, H * 0.5, 0.0), Vector3(2.55, H, D), mat_wall, true)
+	_storefront_box(root, "Lintel", Vector3(0.0, 3.675, 0.0), Vector3(1.9, 1.85, D), mat_wall, true)
+	# Gesims oben, Sockel unten
+	_storefront_box(root, "Cornice", Vector3(0.0, H + 0.12, 0.0), Vector3(W + 0.3, 0.24, D + 0.18), mat_trim, false)
+	_storefront_box(root, "Plinth", Vector3(0.0, 0.22, D * 0.5 + 0.02), Vector3(W, 0.44, 0.05), mat_trim, false)
+	# Leuchtende Schaufenster links und rechts, Glastür in der Mitte
+	for sx in [-2.2, 2.2]:
+		_storefront_box(root, "Window", Vector3(sx, 1.85, D * 0.5 + 0.02), Vector3(2.05, 1.9, 0.04), mat_glass, false)
+	_storefront_box(root, "DoorGlass", Vector3(0.0, 1.375, D * 0.5 + 0.02), Vector3(1.9, 2.75, 0.04), mat_glass, false)
+
+func _storefront_box(root: Node3D, nm: String, pos: Vector3, dim: Vector3, mat: Material, collide: bool) -> void:
+	var m := MeshInstance3D.new()
+	m.name = nm
+	var b := BoxMesh.new()
+	b.size = dim
+	m.mesh = b
+	m.position = pos
+	m.material_override = mat
+	root.add_child(m)
+	if collide:
+		_add_box_collider(root, nm + "_Col", pos, dim, 0.0)
 
 func get_nearest_garage(pos: Vector3) -> Dictionary:
 	var best: Dictionary = {}

@@ -48,6 +48,22 @@ Alle Figuren, Geschäfte, Gespräche und Missionen sind fiktiv.
   am Telefon erreichbar sind; der Händler nur vor Ort) und ein Taxi für 40 € rufen.
   Das Taxi erscheint vor dem Spieler.
 
+## 7. Läden, Verkäuferin, Waffen
+- **Ladenfront statt Glaskasten:** Der Eingang ist jetzt eine echte Fassade mit
+  Pfeilern, Sturz, Schaufenstern und Glastür. Die Pfeiler haben Kollision, man
+  läuft nicht mehr durch die Wand. Die Fassaden stehen axial (Tür zeigt in +z);
+  Ausrichtung an der Straße folgt später.
+- **Verkäuferin:** Im Laden sprichst du mit ihr (E). Erst dann öffnet sich das
+  Kaufmenü über „Ich möchte etwas kaufen“. Die Bäckerei-Verkäuferin heißt
+  Frau Krause (fiktiv), im Waffenladen Tobi, im Späti Yasemin.
+- **Waffen** (Taste Y wechselt, F benutzt):
+  - Fäuste, Baseballschläger (Waffenladen), Elektro-Taser (Waffenladen),
+    **Kampfmesser** (Waffenladen, 85 €, Nahkampf),
+  - **Pistole** (Schwarzmarkt, 1100 €, Fiktiv) mit Raycast bis 60 m. Jeder Schuss
+    erhöht die Fahndung um 2★ und löst Zeugen-Anrufe aus.
+  - **Munition** (Schwarzmarkt, 15 Schuss, 150 €).
+- Besitz und Munition werden im Spielstand gespeichert.
+
 ## Tests
 ```bash
 export XDG_DATA_HOME="$(mktemp -d)" XDG_CONFIG_HOME="$(mktemp -d)"

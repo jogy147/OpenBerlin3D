@@ -260,7 +260,9 @@ var mission_timer := 0.0
 var completed: Array[String] = []
 var robberies_done := 0
 var has_scanner := false
-var weapon_tier := 0 # 0=Fäuste, 1=Arcade-Baseballschläger, 2=Arcade-Elektro-Taser
+var weapon_tier := 0 # aktuell ausgerüstete Waffe: 0=Fäuste, 1=Baseballschläger, 2=Elektro-Taser, 3=Messer, 4=Pistole
+var owned_weapons: Array[int] = [0] # Waffen, die du besitzt (wechselbar mit Taste Y)
+var ammo := 0 # Munition für die Pistole
 var inventory := {"fictional_goods": 0, "repair_kits": 0, "broetchen": 1, "brot": 0, "stolen_tvs": 0}
 var message := "Willkommen in OpenBerlin3D 0.4! Besuche Bäckerei, Späti, TV-Laden, Waffenladen & Auto-Center (E)!"
 
@@ -399,11 +401,29 @@ func eat_snack() -> bool:
 	message = "Kein Proviant im Inventar! Geh in die Kiez-Bäckerei (goldenes Schild)."
 	return false
 
+const WEAPON_NAMES := {0: "Fäuste", 1: "Schläger", 2: "Elektro-Taser", 3: "Messer", 4: "Pistole"}
+
 func weapon_label() -> String:
-	match weapon_tier:
-		1: return "Schläger"
-		2: return "Elektro-Taser"
-		_: return "Fäuste"
+	if weapon_tier == 4:
+		return "Pistole (%d Schuss)" % ammo
+	return String(WEAPON_NAMES.get(weapon_tier, "Fäuste"))
+
+func grant_weapon(tier: int) -> void:
+	## Waffe kaufen/erhalten: wird besessen und sofort ausgerüstet.
+	if not owned_weapons.has(tier):
+		owned_weapons.append(tier)
+	weapon_tier = tier
+
+func cycle_weapon() -> String:
+	## Taste Y: zur nächsten besessenen Waffe wechseln.
+	if owned_weapons.size() <= 1:
+		return "Du hast nur deine Fäuste. Kauf eine Waffe im Laden oder Schwarzmarkt."
+	var idx := owned_weapons.find(weapon_tier)
+	weapon_tier = owned_weapons[(idx + 1) % owned_weapons.size()]
+	return "Ausgerüstet: %s" % weapon_label()
+
+func add_ammo(count: int) -> void:
+	ammo = mini(ammo + count, 200)
 
 func update_heat(delta: float, detected: bool) -> void:
 	if wanted == 0:
@@ -443,6 +463,8 @@ func snapshot() -> Dictionary:
 		"robberies_done": robberies_done,
 		"has_scanner": has_scanner,
 		"weapon_tier": weapon_tier,
+		"owned_weapons": owned_weapons.duplicate(),
+		"ammo": ammo,
 		"broetchen": int(inventory.get("broetchen", 0)),
 		"brot": int(inventory.get("brot", 0)),
 		"stolen_tvs": int(inventory.get("stolen_tvs", 0)),
@@ -466,7 +488,16 @@ func restore(data: Variant) -> bool:
 	armor = clampf(float(data.get("armor", 0)), 0.0, 100.0)
 	robberies_done = maxi(0, int(data.get("robberies_done", 0)))
 	has_scanner = bool(data.get("has_scanner", false))
-	weapon_tier = clampi(int(data.get("weapon_tier", 0)), 0, 2)
+	weapon_tier = clampi(int(data.get("weapon_tier", 0)), 0, 4)
+	owned_weapons.clear()
+	for w in data.get("owned_weapons", [0]):
+		if (w is int or w is float) and int(w) >= 0 and int(w) <= 4 and not owned_weapons.has(int(w)):
+			owned_weapons.append(int(w))
+	if not owned_weapons.has(0):
+		owned_weapons.append(0)
+	if not owned_weapons.has(weapon_tier):
+		owned_weapons.append(weapon_tier)
+	ammo = clampi(int(data.get("ammo", 0)), 0, 200)
 	inventory.broetchen = maxi(0, int(data.get("broetchen", 1)))
 	inventory.brot = maxi(0, int(data.get("brot", 0)))
 	inventory.stolen_tvs = maxi(0, int(data.get("stolen_tvs", 0)))

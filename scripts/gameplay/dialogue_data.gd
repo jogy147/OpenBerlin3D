@@ -82,27 +82,28 @@ static func passant(ped_name: String, ctx: Dictionary) -> Dictionary:
 	}
 
 ## shop: {"name": String, "type": String}; scared: Verkäufer hat Angst nach Überfall
-static func clerk(shop_name: String, scared: bool) -> Dictionary:
+static func clerk(shop_name: String, scared: bool, speaker: String = "Verkäufer") -> Dictionary:
 	if scared:
 		return {
-			"speaker": "Verkäufer",
+			"speaker": speaker,
 			"lines": ["Bitte tu mir nix! Ick hab schon die Polizei jerufen!"],
 			"choices": [
 				{"label": "Beruhig dich, ich bin schon weg.", "action": "close"},
 				{"label": "Gib mir einfach das Geld.", "action": "close", "next": {
-					"speaker": "Verkäufer", "lines": ["Die Kasse is leer, echt! %s macht bald zu." % shop_name],
+					"speaker": speaker, "lines": ["Die Kasse is leer, echt! %s macht bald zu." % shop_name],
 					"choices": [{"label": "Okay...", "action": "close"}]}},
 			],
 		}
 	return {
-		"speaker": "Verkäufer",
+		"speaker": speaker,
 		"lines": ["Willkommen bei %s. Was darf's sein?" % shop_name],
 		"choices": [
+			{"label": "Ich möchte etwas kaufen.", "action": "open_shop"},
 			{"label": "Wo ist hier das kalte Zeug?", "action": "", "next": {
-				"speaker": "Verkäufer", "lines": ["Kühlregal hinten links. Mate ist im Angebot, aber nich für Kinder!"],
+				"speaker": speaker, "lines": ["Kühlregal hinten links. Mate ist im Angebot, aber nich für Kinder!"],
 				"choices": [{"label": "Danke.", "action": "close"}]}},
 			{"label": "Habt ihr Schutzwesten?", "action": "", "next": {
-				"speaker": "Verkäufer", "lines": ["Hinter der Theke. Fragen Sie nich, wozu. Die sind teuer."],
+				"speaker": speaker, "lines": ["Hinter der Theke. Fragen Sie nich, wozu. Die sind teuer."],
 				"choices": [{"label": "Alles klar.", "action": "close"}]}},
 			{"label": "Schönen Tag noch.", "action": "close"},
 		],
@@ -167,6 +168,9 @@ static func market(ctx: Dictionary) -> Dictionary:
 	var price := int(ctx.get("price", 150))
 	var speaker := "Händler 'Kiste'"
 	var choices: Array[Dictionary] = []
+	if not bool(ctx.get("has_pistol", false)):
+		choices.append({"label": "Pistole kaufen (1100 €, Fiktiv)", "action": "market_buy_pistol", "arg": 1100})
+	choices.append({"label": "Munition kaufen (15 Schuss, 150 €)", "action": "market_buy_ammo", "arg": 150})
 	if have > 0:
 		choices.append({"label": "Ware verkaufen (%d × %d € = %d €)" % [have, price, have * price], "action": "market_sell", "arg": have * price})
 	else:

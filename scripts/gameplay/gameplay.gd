@@ -959,6 +959,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		interact()
 	if event.is_action_pressed("ob_pickpocket"):
 		_pickpocket()
+	if event.is_action_pressed("ob_weapon"):
+		state.message = state.cycle_weapon()
 	if event.is_action_pressed("ob_rob"):
 		if interior_mgr.active:
 			_trigger_building_theft("default")
@@ -1134,7 +1136,7 @@ func _on_theft_completed(kind: String, loot_cash: int, wanted_add: int, extra_id
 				net_mgr.announce_event("hat einen 4K-TV bei %s geklaut! (%d★)" % [shop_name, state.wanted])
 		"weapon_heist":
 			state.heal_player(0.0, 100.0)
-			state.weapon_tier = 2
+			state.grant_weapon(2)
 			audio_mgr.play_cash()
 			_show_banner("⚡ WAFFENLADEN-RAUB! TASER + WESTE", Color(1.0, 0.26, 0.20), 3.4)
 			if net_mgr:
@@ -1208,10 +1210,13 @@ func _on_shop_purchase(item_id: String, cost: int) -> void:
 			state.reputation += 3
 			state.message = "📺 4K Smart-TV für deine Altbau-Wohnung geliefert (+3 Ruf)!"
 		"buy_bat":
-			state.weapon_tier = maxi(state.weapon_tier, 1)
-			state.message = "🏏 Arcade-Baseballschläger ausgerüstet! (Taste F)"
+			state.grant_weapon(1)
+			state.message = "🏏 Arcade-Baseballschläger ausgerüstet! (Taste F · Y wechselt)"
+		"buy_knife":
+			state.grant_weapon(3)
+			state.message = "🔪 Messer ausgerüstet! Nahkampf auf F (Y wechselt die Waffe)."
 		"buy_taser":
-			state.weapon_tier = 2
+			state.grant_weapon(2)
 			state.message = "⚡ Arcade-Elektro-Taser ausgerüstet! Taste F betäubt Verfolger bis 18 m!"
 		"snack":
 			state.heal_player(45.0, 0.0)
@@ -1306,7 +1311,7 @@ func arcade_action() -> void:
 		return
 	player.trigger_action()
 	var fwd := -Basis(Vector3.UP, yaw).z
-	if state.weapon_tier >= 2:
+	if state.weapon_tier == 2:
 		# Glowing Arcade Elektro-Taser (18m stun beam on pursuing police & NPCs!)
 		audio_mgr.play_taser()
 		taser_beam.global_position = player.global_position + Vector3(0, 1.35, 0) + fwd * 8.2
@@ -1337,8 +1342,11 @@ func arcade_action() -> void:
 			state.message = "⚡ Elektro-Taser abgefeuert!"
 		return
 
-	var reach := 3.4 if state.weapon_tier == 1 else 2.4
-	var power := 11.0 if state.weapon_tier == 1 else 6.0
+	if state.weapon_tier == 4:
+		_fire_pistol(fwd)
+		return
+	var reach := 3.4 if state.weapon_tier == 1 else (2.6 if state.weapon_tier == 3 else 2.4)
+	var power := 11.0 if state.weapon_tier == 1 else (9.0 if state.weapon_tier == 3 else 6.0)
 	for off in police_mgr.officers:
 		if is_instance_valid(off) and off.global_position.distance_to(player.global_position) < reach:
 			off.knockdown(fwd, power)
@@ -1348,7 +1356,7 @@ func arcade_action() -> void:
 			return
 	for npc in traffic_mgr.pedestrians:
 		if is_instance_valid(npc) and npc.global_position.distance_to(player.global_position) < reach:
-			if state.weapon_tier == 1:
+			if state.weapon_tier == 1 or state.weapon_tier == 3:
 				npc.knockdown(fwd, power)
 				audio_mgr.play_crash(0.30)
 			_witnesses_call(player.global_position, "Angriff", false)
@@ -1427,7 +1435,14 @@ func _open_contact_dialog(contact: Dictionary) -> void:
 func _open_clerk_dialog() -> void:
 	talk_partner = null
 	var shop_name := String(interior_mgr.current_shop.get("name", "Laden"))
-	dialogue_ui.show_dialog(DialogueData.clerk(shop_name, interior_mgr.clerk_scared))
+	var stype := String(interior_mgr.current_shop.get("type", ""))
+	var speaker := "Verkäufer"
+	match stype:
+		"baeckerei": speaker = "Verkäuferin Frau Krause"
+		"spaeti": speaker = "Kassiererin Yasemin"
+		"waffenladen": speaker = "Waffenhändler Tobi"
+		"elektronik", "autohaus": speaker = "Verkäufer Herr Nowak"
+	dialogue_ui.show_dialog(DialogueData.clerk(shop_name, interior_mgr.clerk_scared, speaker))
 
 func _on_dialog_closed() -> void:
 	_end_talk()
@@ -1436,6 +1451,19 @@ func _on_dialogue_choice(action: String, arg: Variant) -> void:
 	match action:
 		"mission":
 			_start_mission_by_index(int(arg))
+		"open_shop":
+			interior_mgr.open_shop_menu()
+		"market_buy_pistol":
+			if state.owned_weapons.has(4):
+				state.message = "Die Pistole hast du schon."
+			elif state.spend_cash(int(arg)):
+				state.grant_weapon(4)
+				state.add_ammo(6)
+				state.message = "Pistole gekauft (+6 Schuss). Y wechselt die Waffe, F schießt."
+		"market_buy_ammo":
+			if state.spend_cash(int(arg)):
+				state.add_ammo(15)
+				state.message = "15 Schuss Munition gekauft (Munition: %d)." % state.ammo
 		"market_sell":
 			var have := int(state.inventory.get("market_goods", 0))
 			if have > 0:
@@ -1518,6 +1546,30 @@ func _fade_then(action: Callable) -> void:
 # Telefon, Taxi, Taschendiebstahl, Schwarzmarkt
 # ---------------------------------------------------------------------------
 
+func _fire_pistol(fwd: Vector3) -> void:
+	## Pistole: Sofortschuss per Raycast bis 60 m. Schüsse machen sofort Fahndung.
+	if state.ammo <= 0:
+		state.message = "Keine Munition! Munition gibt's auf dem Schwarzmarkt."
+		return
+	state.ammo -= 1
+	audio_mgr.play_crash(0.55)
+	var origin := player.global_position + Vector3(0, 1.4, 0)
+	var q := PhysicsRayQueryParameters3D.create(origin, origin + fwd * 60.0)
+	q.exclude = [player.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	state.raise_wanted(2)
+	traffic_mgr.trigger_panic_near(player.global_position, 40.0)
+	_witnesses_call(player.global_position, "Schüsse", true)
+	if hit.is_empty():
+		state.message = "Schuss in die Nacht. Munition: %d" % state.ammo
+		return
+	var col = hit.collider
+	if col is CharacterBody3D and col != player and col.has_method("knockdown"):
+		col.knockdown(fwd, 12.0)
+		state.message = "Treffer! Munition: %d · Fahndung %d★" % [state.ammo, state.wanted]
+	else:
+		state.message = "Schuss gegen %s. Munition: %d" % ["eine Wand" if not col is Car else "ein Auto", state.ammo]
+
 func _open_phone(tab: String) -> void:
 	var names: Array = []
 	var callable: Array = []
@@ -1581,6 +1633,7 @@ func _open_market_dialog(contact: Dictionary) -> void:
 		"have": int(state.inventory.get("market_goods", 0)),
 		"price": market_price,
 		"cash": state.cash,
+		"has_pistol": state.owned_weapons.has(4),
 	}))
 
 func _trigger_hospital_respawn() -> void:

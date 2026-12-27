@@ -32,6 +32,7 @@ static func install() -> void:
 		"ob_map": [KEY_TAB],
 		"ob_phone": [KEY_P],
 		"ob_pickpocket": [KEY_O],
+		"ob_weapon": [KEY_Y],
 	}
 	for action in bindings:
 		if not InputMap.has_action(action):

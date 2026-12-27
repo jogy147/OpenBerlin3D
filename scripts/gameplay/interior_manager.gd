@@ -65,8 +65,12 @@ func enter_building(shop: Dictionary, player_return_pos: Vector3) -> Vector3:
 	var sname := String(shop.get("name", "Berliner Laden"))
 	_build_room(stype, sname)
 	_populate_ui(stype, sname)
-	shop_ui.show()
 	return INTERIOR_ORIGIN + Vector3(0.0, 0.25, 6.2 if stype == "autohaus" else 4.4)
+
+func open_shop_menu() -> void:
+	## Kaufmenü öffnen – wird von der Verkäuferin im Gespräch angeboten.
+	if active:
+		shop_ui.show()
 
 func exit_building() -> Vector3:
 	active = false
@@ -359,7 +363,7 @@ func _populate_ui(room_type: String, room_name: String) -> void:
 
 	match room_type:
 		"baeckerei":
-			hint.text = "Frisch gebacken im Kiez! Brötchen & Brot heilen sofort oder wandern als Proviant ins Inventar (Taste B)."
+			hint.text = "Frisch gebacken im Kiez! Sprich mit der Verkäuferin (E) und wähle „Ich möchte etwas kaufen“. Brötchen heilen oder wandern als Proviant ins Inventar (B)."
 			_add_btn("🥐 Berliner Schrippe / Brötchen (+15 HP + Proviant) — 4 €", "buy_broetchen", 4)
 			_add_btn("🍞 Frisches Kiez-Brot (+35 HP + Proviant) — 10 €", "buy_brot", 10)
 			_add_btn("🍩 Pfannkuchen & Kaffee (+45 HP + 30s Sprint-Boost) — 14 €", "buy_kaffee", 14)
@@ -370,10 +374,11 @@ func _populate_ui(room_type: String, room_name: String) -> void:
 			_add_btn("📺 4K Smart-TV kaufen (+3 Ruf im Kiez) — 380 €", "buy_tv", 380)
 			_add_btn("⚠ 4K-FERNSEHER KLAUEN! [R] (Diebesgut 550 € · +2★)", "rob_trigger", 0)
 		"waffenladen":
-			hint.text = "Fiktive Arcade-Ausrüstung! Ausgerüstete Items nutzt du auf Taste [F]."
+			hint.text = "Fiktive Arcade-Ausrüstung! Sprich mit dem Waffenhändler (E). Waffen nutzt du auf [F], wechseln mit [Y]."
 			_add_btn("🛡 Kevlar-Schutzweste (+100 Panzerung) — 220 €", "armor", 220)
 			_add_btn("🏏 Arcade-Baseballschläger (starker Schlag auf F) — 180 €", "buy_bat", 180)
 			_add_btn("⚡ Arcade-Elektro-Taser (18m Betäubung auf F!) — 420 €", "buy_taser", 420)
+			_add_btn("🔪 Kampfmesser (Nahkampf, stärker als Fäuste) — 85 €", "buy_knife", 85)
 			_add_btn("⚠ AUSRÜSTUNG & KASSE KLAUEN! [R] (Gratis Taser+Weste · +3★)", "rob_trigger", 0)
 		"autohaus":
 			hint.text = "Showroom mit echten Fahrzeugen! Legal kaufen, tunen — oder direkt einen Luxuswagen KLAUEN & rausrasen!"

@@ -123,6 +123,53 @@ func _init() -> void:
 	inst._on_dialogue_choice("market_sell", 200)
 	_check(inst.state.cash == 300 and int(inst.state.inventory.market_goods) == 0, "market sells goods for the given amount")
 
+	# Waffen: Messer kaufen, Pistole & Munition am Schwarzmarkt, Waffe wechseln
+	inst.state.cash = 1000
+	inst._on_shop_purchase("buy_knife", 85)
+	_check(inst.state.weapon_tier == 3 and inst.state.cash == 915, "buying a knife equips it and costs 85")
+	inst.state.cash = 5000
+	inst._on_dialogue_choice("market_buy_pistol", 1100)
+	_check(inst.state.owned_weapons.has(4) and inst.state.weapon_tier == 4 and inst.state.ammo == 6, "black market pistol granted with 6 rounds")
+	inst._on_dialogue_choice("market_buy_ammo", 150)
+	_check(inst.state.ammo == 21, "ammo purchase adds 15 rounds")
+	inst.state.cash = 0
+	inst._on_dialogue_choice("market_buy_ammo", 150)
+	_check(inst.state.ammo == 21, "ammo purchase fails without cash")
+	inst.state.weapon_tier = 0
+	inst.state.owned_weapons.assign([0, 1, 3])
+	inst.state.cycle_weapon()
+	_check(inst.state.weapon_tier == 1, "cycle_weapon moves to next owned weapon")
+	inst.state.cycle_weapon()
+	_check(inst.state.weapon_tier == 3, "cycle_weapon skips unowned weapons")
+	inst.state.weapon_tier = 4
+	inst.state.owned_weapons.assign([0, 4])
+	inst.state.ammo = 0
+	inst.arcade_action()
+	_check(inst.state.ammo == 0 and inst.state.message.find("Munition") >= 0, "pistol without ammo does not fire")
+
+	# Verkäuferin: Kaufmenü erst nach Gespräch
+	if inst.interior_mgr.active:
+		inst.player.global_position = inst.interior_mgr.exit_building()
+	inst.dialogue_ui.close()
+	var shop_b: Dictionary = inst.world_mgr.shops[0]
+	for ped_far in inst.traffic_mgr.pedestrians:
+		ped_far.global_position += Vector3(900.0, 0.0, 0.0)
+	inst.player.global_position = shop_b.pos + Vector3(0.5, 0.0, 0.0)
+	inst.interact()
+	for _f in range(40):
+		await physics_frame
+	_check(inst.interior_mgr.active and not inst.interior_mgr.shop_ui.visible, "shop menu hidden on entering")
+	var bclerk = inst.interior_mgr.clerk_npc
+	if is_instance_valid(bclerk):
+		inst.player.global_position = bclerk.global_position + Vector3(1.2, 0.0, 0.0)
+		inst.interact()
+		_check(inst.dialogue_ui.is_open(), "clerk talk opens dialog")
+		inst._on_dialogue_choice("open_shop", null)
+		_check(inst.interior_mgr.shop_ui.visible, "open_shop choice shows the shop menu")
+		inst.dialogue_ui.close()
+	inst.player.global_position = inst.interior_mgr.exit_building()
+	inst.interior_mgr.shop_ui.hide()
+
 	if _failures.is_empty():
 		print("DIALOG_TEST_OK: contacts=%d passant=ok witness=ok door_fade=ok clerk=ok" % inst.traffic_mgr.contacts.size())
 		inst.queue_free()
