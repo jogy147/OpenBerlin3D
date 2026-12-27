@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds a self-contained Debian/Ubuntu .deb package for OpenBerlin3D 0.5.1 (amd64)
-# including all 33 Berlin OSM tiles, 9 vehicles (incl. U6 SEV bus), 11 street/Baustellen props,
+# Builds a self-contained Debian/Ubuntu .deb package for OpenBerlin3D 1.0.0 RC1 (amd64)
+# including all 52 Berlin OSM tiles, 9 vehicles (incl. U6 SEV bus), 11 street/Baustellen props,
 # enterable buildings, procedural audio, GTA IV graphics & LAN/Online Multiplayer!
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 OUT_DIR="$(cd "$PROJECT_DIR/.." && pwd)"
-VERSION="0.5.1+berlin.1"
+VERSION="1.0.0~rc1+berlin.1"
 PKG_NAME="openberlin3d_${VERSION}_amd64.deb"
 BASE_DEB="$OUT_DIR/openberlin3d_0.1.0+berlin.1_amd64.deb"
 WORK="$(mktemp -d /tmp/openberlin3d-deb.XXXXXX)"
@@ -61,8 +61,8 @@ cat > "$WORK/usr/share/applications/org.openberlin3d.Game.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=OpenBerlin3D
-Comment=Berlin-inspired open-world action game (33 Berlin tiles, U6 SEV, Multiplayer)
-Comment[de]=Open-World-Actionspiel in Berlin (33 Kacheln, U6 SEV, Ampeln, Baustellen & Multiplayer)
+Comment=Berlin-inspired open-world action game (52 Berlin tiles, U6 SEV, Multiplayer)
+Comment[de]=Open-World-Actionspiel in Berlin (52 Kacheln, U6 SEV, Ampeln, Baustellen & Multiplayer)
 Exec=/usr/games/openberlin3d
 TryExec=/usr/games/openberlin3d
 Icon=org.openberlin3d.Game
@@ -100,11 +100,13 @@ EOF
 chmod 0644 "$WORK/usr/share/doc/openberlin3d/copyright"
 
 cat <<'EOF' | gzip -9n > "$WORK/usr/share/doc/openberlin3d/changelog.gz"
-openberlin3d (0.5.1+berlin.1) unstable; urgency=medium
+openberlin3d (1.0.0~rc1+berlin.1) unstable; urgency=medium
 
+  * RC1: F8 performance overlay, auto graphics step-down under 28 FPS, atomic saves with backup.
+  * Black market prices depend on reputation and police heat.
   * Bakery entrance is a real storefront; clerk sells goods via talk menu.
   * Weapons: knife (shop), pistol & ammo (black market), Y to switch weapons.
-  * 33 real Berlin OSM tiles: Mitte-Korridor (Hauptbahnhof, Friedrichstraße,
+  * 52 real Berlin OSM tiles (incl. Tiergarten, Charlottenburg, Schöneberg, Kreuzberg, Prenzlauer Berg): Mitte-Korridor (Hauptbahnhof, Friedrichstraße,
     Brandenburger Tor, Gendarmenmarkt, Hackescher Markt) added.
   * NPC dialogue: passants, mission contacts and shop clerks (keys 1-4 / mouse).
   * Speech bubbles, witnesses who call the police, pickpocketing (key O),
@@ -138,7 +140,7 @@ Installed-Size: ${INSTALLED_KB}
 Depends: libc6 (>= 2.34), libgl1, libegl1, libx11-6, libxext6, libxcursor1, libxinerama1, libxi6, libxrandr2, libxrender1, libxfixes3, libxkbcommon0, libwayland-client0, libasound2t64 | libasound2, libfontconfig1, libudev1
 Recommends: libgl1-mesa-dri, libpulse0
 Description: Berlin-inspired open-world action game with LAN/Online Multiplayer
- Explore 33 contiguous real OpenStreetMap Berlin tiles from Alt-Tegel through
+ Explore 52 contiguous real OpenStreetMap Berlin tiles from Alt-Tegel through
  Wedding and Leopoldplatz to Hauptbahnhof and Mitte. Drive 9 detailed Berlin
  vehicles including the yellow U6 SEV double-decker bus, obey German traffic
  signals, navigate Berlin Baustellen, enter Spätis, Autohaus & Safehouse,

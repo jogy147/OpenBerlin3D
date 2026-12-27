@@ -1,6 +1,6 @@
 extends Control
 ## Interactive Fullscreen 33-Tile Berlin City Map (Tab) for OpenBerlin3D 0.3.
-## Displays all 33 Berlin districts (Alt-Tegel bis Mitte), loaded roads,
+## Displays all 52 Berlin districts (Alt-Tegel bis Mitte), loaded roads,
 ## glowing purple A* GPS route, Spätis, Autohaus, Safehouse, Garages, U6 SEV Buses & Police.
 ## Left-Click anywhere on the map to set a custom GPS waypoint; Right-Click to clear!
 
@@ -40,8 +40,8 @@ func _map_rect() -> Rect2:
 	return Rect2(pad, pad + 26.0, size.x - pad * 2.0, size.y - pad * 2.0 - 44.0)
 
 func _world_bounds() -> Dictionary:
-	# Covers full 33-tile Berlin map (Alt-Tegel bis Mitte): x in [-3500, 5500], z in [-2500, 6500]
-	return {"min_x": -3600.0, "max_x": 5600.0, "min_z": -2600.0, "max_z": 6600.0}
+	# Covers full 52-tile Berlin map: x in [-3500, 6500], z in [-2500, 8500]
+	return {"min_x": -3600.0, "max_x": 6600.0, "min_z": -2600.0, "max_z": 8600.0}
 
 func _world_to_screen(p: Vector3) -> Vector2:
 	var r := _map_rect()
@@ -76,13 +76,13 @@ func _draw() -> void:
 	draw_rect(r, Color(0.28, 0.56, 0.92, 0.85), false, 2.0)
 
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(r.position.x, r.position.y - 14), "OPENBERLIN3D 0.5 · STADTKARTE (33 BERLIN-KACHELN · ALT-TEGEL BIS MITTE)", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.95, 0.97, 1.0))
+	draw_string(font, Vector2(r.position.x, r.position.y - 14), "OPENBERLIN3D 0.5 · STADTKARTE (52 BERLIN-KACHELN · ALT-TEGEL BIS PRENZLAUER BERG)", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.95, 0.97, 1.0))
 	draw_string(font, Vector2(r.position.x, r.end.y + 24), "Linksklick: GPS  |  Rechtsklick: Löschen  ·  Gold=Bäcker  Cyan=Späti  Blau=TV-Laden  Rot=Waffen  Orange=Autohaus  Grün=Werkstatt  Violett=Versteck  Gelb=U6 SEV", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.76, 0.84, 0.92))
 
 	if world_manager == null:
 		return
 
-	# Draw all 33 district tiles with clean labels
+	# Draw all 52 district tiles with clean labels
 	for cell in world_manager.tile_catalog.keys():
 		var desc: Dictionary = world_manager.tile_catalog[cell]
 		var orig: Vector3 = world_manager.cell_origin(cell)

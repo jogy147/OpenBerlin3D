@@ -1,6 +1,6 @@
 extends Node3D
 ## OpenBerlin3D 0.3 World Manager:
-## - Streams the 24-tile (33 km²) Berlin OSM map (Alt-Tegel -> Kurt-Schumacher -> Leopoldplatz -> Wedding)
+## - Streams the 52-tile (52 km²) Berlin OSM map (Alt-Tegel -> Wedding -> Mitte -> Kreuzberg, Tiergarten, Charlottenburg, Prenzlauer Berg)
 ## - Real StaticBody3D colliders on Buildings, TREES, Streetlamps, Ampeln, Bus Shelters & Baustellen!
 ## - Working German Traffic Lights (Ampeln: Rot -> Rot/Gelb -> Grün -> Gelb) with live AI obedience
 ## - Authentic Berlin Baustellen (U6 SEV roadworks with blinking amber barriers, containers, excavator & sign)

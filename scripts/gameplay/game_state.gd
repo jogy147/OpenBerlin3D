@@ -221,7 +221,7 @@ const MISSIONS := [
 		"id": "wedding_showdown",
 		"category": "Story",
 		"title": "Großes Finale: Leopoldplatz → Alt-Tegel",
-		"briefing": "Der größte Coup über alle 33 Kacheln: Start im Wedding, 4★ Fahndung, Flucht bis nach Alt-Tegel!",
+		"briefing": "Der größte Coup über alle 52 Kacheln: Start im Wedding, 4★ Fahndung, Flucht bis nach Alt-Tegel!",
 		"reward": 2800,
 		"rep": 10,
 		"requires_car": true,

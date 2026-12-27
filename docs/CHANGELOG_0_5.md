@@ -2,6 +2,14 @@
 
 Alle Figuren, Geschäfte, Gespräche und Missionen sind fiktiv.
 
+## RC1 (1.0.0-rc1)
+- **Karte:** 52 Kacheln (+19): Tiergarten, Charlottenburg, Schmargendorf, Wilmersdorf, Schöneberg, Potsdamer Platz, Kreuzberg, Prenzlauer Berg Süd/Mitte/Nord.
+- **Performance:** F8 zeigt FPS, Draw-Calls, geladene Kacheln und Grafikstufe. Sinkt die Bildrate dauerhaft unter 28 FPS, schaltet das Spiel die Grafikstufe automatisch eine Stufe herunter.
+- **Gesprächskonsequenzen:** Am Schwarzmarkt zahlt der Händler mehr, wenn du Stammkunde bist (Ruf ≥ 50). Bei hoher Fahndung (≥ 3★) zahlt er weniger, und die Pistole kostet mehr.
+- **Speichern:** Beim Speichern wird zuerst eine temporäre Datei geschrieben, dann umbenannt. Die vorherige Version bleibt als `.bak`. Ist der Hauptspielstand beschädigt, lädt das Spiel die Sicherung.
+- **Test-Figuren:** Die Testnamen im Multiplayer-Test sind anonymisiert.
+- **Offen für 1.0:** Windows-Start auf einem echten Windows-Rechner, Mehrstöckigkeit, Wirtschaft, Nebenmissionen.
+
 ## 1. Karte: Mitte-Korridor (33 Kacheln)
 - `art/data/tiles.json`: 9 neue 1-km²-Kacheln von Moabit/Hauptbahnhof über
   Invalidenpark, Nordbahnhof, Friedrichstraße, Oranienburger Tor, Hackescher

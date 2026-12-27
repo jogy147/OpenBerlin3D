@@ -1,7 +1,7 @@
 extends Node3D
 ## OpenBerlin3D 0.3 — Main Open-World Gameplay Orchestrator (GTA IV Atmosphere × GTA VI Features).
 ## Integrates:
-## - 24-tile (33 km²) Berlin OSM map (Alt-Tegel to Leopoldplatz/Wedding & full U6 SEV corridor)
+## - 52-tile (52 km²) Berlin OSM map (Alt-Tegel to Leopoldplatz/Wedding & full U6 SEV corridor)
 ## - 9 vehicle classes (incl. U6 SEV Double-Decker Bus, Grunewald SUV, Bau-LKW)
 ## - Working German Traffic Lights (Ampeln), Berlin Baustellen & real Tree/Lamp/Prop Collisions
 ## - Enterable 3D Buildings (Kiez-Späti Shop + Arcade Robbery, Autohaus & Tuning, Altbau Safehouse)
@@ -86,6 +86,11 @@ var typing_chat := false
 var paused := false
 var yaw := 0.0
 var cam_mode := 1 # 0=Nah, 1=Standard, 2=Weit
+var perf_lbl: Label
+var perf_visible := false
+var perf_timer := 0.0
+var perf_slow_time := 0.0
+var auto_quality := true # F8-Overlay zeigt Bildrate; bei dauerhaft < 28 FPS sinkt die Grafikstufe automatisch
 var gfx_profile := 2 # Default: 2 = GTA-IV Hoch (beautiful glow, ProceduralSky & shadows; F3 switches 0..3!)
 var weather_mode := 1 # Default: 1 = GTA-IV atmospheric Berlin overcast/golden haze (F2 cycles 0..3)
 var wetness := 0.18
@@ -379,6 +384,16 @@ func _make_hud() -> void:
 	hud_right.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top_r.add_child(hud_right)
 
+	# Performance overlay (F8): FPS, Draw-Calls, Kacheln, Grafikstufe
+	perf_lbl = Label.new()
+	perf_lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	perf_lbl.offset_left = 14
+	perf_lbl.offset_top = -120
+	perf_lbl.add_theme_font_size_override("font_size", 13)
+	perf_lbl.add_theme_color_override("font_color", Color(0.72, 1.0, 0.72))
+	perf_lbl.visible = false
+	canvas.add_child(perf_lbl)
+
 	# Center GTA Cinematic Banner (District changes, Mission Complete, Arrested, Robbery!)
 	banner_lbl = Label.new()
 	banner_lbl.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -545,7 +560,7 @@ func _make_hud() -> void:
 		"Nächste Mission starten (M)",
 		"Stadtkarte öffnen (Tab)",
 		"Kiez-Smartphone öffnen (P)",
-		"Stadtvorschau (33 Kacheln)",
+		"Stadtvorschau (52 Kacheln)",
 		"Speichern (F5)",
 		"Laden (F9)",
 		"Beenden",
@@ -569,7 +584,7 @@ func _make_hud() -> void:
 				"Kiez-Smartphone öffnen (P)":
 					toggle_pause()
 					_open_phone("")
-				"Stadtvorschau (33 Kacheln)":
+				"Stadtvorschau (52 Kacheln)":
 					get_tree().change_scene_to_file("res://scenes/main.tscn")
 				"Speichern (F5)": save_progress()
 				"Laden (F9)": load_progress()
@@ -582,9 +597,34 @@ func _set_clock_hour(target_hour: float) -> void:
 	var shifted := fposmod(target_hour - 9.0, 24.0)
 	sim_time = shifted * 20.0
 
+func _update_perf(delta: float) -> void:
+	## Misst die Bildrate einmal pro Sekunde, zeigt sie an und senkt die Grafikstufe bei Dauerlast.
+	perf_timer += delta
+	if perf_timer < 1.0:
+		return
+	perf_timer = 0.0
+	var fps := Engine.get_frames_per_second()
+	if perf_visible:
+		var draws := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+		perf_lbl.text = "FPS %d · Draw-Calls %d · Kacheln %d · Grafik %s · Auto %s" % [
+			fps, draws, world_mgr.real_tiles_count, GFX_NAMES[gfx_profile], "AN" if auto_quality else "AUS"]
+	if not auto_quality or gfx_profile == 0:
+		perf_slow_time = 0.0
+		return
+	if fps < 28:
+		perf_slow_time += 1.0
+		if perf_slow_time >= 4.0:
+			perf_slow_time = 0.0
+			gfx_profile -= 1
+			_apply_gfx_profile()
+			state.message = "Bildrate niedrig: Grafik automatisch auf %s gestellt (F3 · F8 zeigt FPS)." % GFX_NAMES[gfx_profile]
+	else:
+		perf_slow_time = 0.0
+
 func _physics_process(delta: float) -> void:
 	if paused or world_map.visible:
 		return
+	_update_perf(delta)
 	sim_time += delta
 	_update_day_night_weather(delta)
 
@@ -998,6 +1038,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		gfx_profile = (gfx_profile + 1) % GFX_NAMES.size()
 		_apply_gfx_profile()
 		state.message = "Grafik-Profil: %s (F3)" % GFX_NAMES[gfx_profile]
+	if event.is_action_pressed("ob_perf"):
+		perf_visible = not perf_visible
+		perf_lbl.visible = perf_visible
+		perf_timer = 1.0
+		state.message = "Performance-Anzeige: %s (F8)" % ("AN" if perf_visible else "AUS")
 	if event.is_action_pressed("ob_mute"):
 		var m := audio_mgr.toggle_mute()
 		state.message = "Audio: %s (F4)" % ("STUMM" if m else "AN")
@@ -1629,11 +1674,27 @@ func _pickpocket() -> void:
 func _open_market_dialog(contact: Dictionary) -> void:
 	_begin_talk(contact.npc)
 	market_price = randi_range(120, 220)
+	# Gesprächskonsequenzen: Ruf verändert Preise. Stammkunden kriegen mehr, Verdächtige weniger.
+	var rep := state.reputation
+	var factor := 1.0
+	var pistol_price := 1100
+	var note := ""
+	if rep >= 50:
+		factor = 1.15
+		pistol_price = 950
+		note = "Du bist hier Stammkundschaft, dafür gibt's Rabatt."
+	elif state.wanted >= 3:
+		factor = 0.85
+		pistol_price = 1300
+		note = "Du bist heiß, die Polizei sucht dich. Ich zahl weniger und die Knarre kostet mehr."
+	market_price = int(round(market_price * factor))
 	dialogue_ui.show_dialog(DialogueData.market({
 		"have": int(state.inventory.get("market_goods", 0)),
 		"price": market_price,
 		"cash": state.cash,
 		"has_pistol": state.owned_weapons.has(4),
+		"pistol_price": pistol_price,
+		"note": note,
 	}))
 
 func _trigger_hospital_respawn() -> void:
@@ -1676,22 +1737,44 @@ func toggle_pause() -> void:
 		(menu.get_child(0).get_child(2) as Button).grab_focus()
 
 func save_progress() -> bool:
-	var f := FileAccess.open(SAVE, FileAccess.WRITE)
+	## Sicher speichern: erst temporär schreiben, dann umbenennen. Die alte Version bleibt als .bak erhalten.
+	var tmp := SAVE + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		state.message = "Speichern fehlgeschlagen."
 		return false
 	f.store_string(JSON.stringify(state.snapshot()))
+	f.close()
+	var dir := DirAccess.open("user://")
+	if dir == null:
+		state.message = "Speichern fehlgeschlagen (Ordner nicht erreichbar)."
+		return false
+	if dir.file_exists(SAVE.get_file()):
+		if dir.file_exists(SAVE.get_file() + ".bak"):
+			dir.remove(SAVE.get_file() + ".bak")
+		dir.rename(SAVE.get_file(), SAVE.get_file() + ".bak")
+	if dir.rename(tmp.get_file(), SAVE.get_file()) != OK:
+		state.message = "Speichern fehlgeschlagen."
+		return false
 	state.message = "Spielstand gespeichert (%d € · %d/%d Missionen)." % [state.cash, state.completed.size(), State.MISSIONS.size()]
 	return true
 
+func _read_save_file(path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return state.restore(data)
+
 func load_progress() -> bool:
-	if not FileAccess.file_exists(SAVE):
+	## Lädt den Spielstand. Ist die Hauptdatei beschädigt, wird die Sicherung (.bak) genutzt.
+	if not FileAccess.file_exists(SAVE) and not FileAccess.file_exists(SAVE + ".bak"):
 		state.message = "Kein Spielstand vorhanden."
 		return false
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
-	if not state.restore(data):
-		state.message = "Ungültiger Spielstand."
-		return false
+	if not _read_save_file(SAVE):
+		if not _read_save_file(SAVE + ".bak"):
+			state.message = "Spielstand ist beschädigt und auch die Sicherung ist unbrauchbar."
+			return false
+		state.message = "Hauptspielstand beschädigt – Sicherung geladen."
 	_reset_actor()
 	return true
 

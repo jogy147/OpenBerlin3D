@@ -6,12 +6,12 @@
   "tile_size_m": 1000,
   "grid_bounds": {
     "min_x": -3,
-    "max_x": 5,
-    "min_y": -6,
+    "max_x": 6,
+    "min_y": -8,
     "max_y": 2
   },
   "default_spawn_tile": "tegel",
-  "description": "Contiguous 33-tile (33 km²) Berlin open-world map: Alt-Tegel through Reinickendorf, Wedding, Moabit, Hauptbahnhof and Mitte (Brandenburger Tor, Friedrichstraße, Hackescher Markt), OSM ODbL.",
+  "description": "Contiguous 52-tile (52 km²) Berlin open-world map: Alt-Tegel through Reinickendorf, Wedding, Moabit, Hauptbahnhof Mitte (Brandenburger Tor, Friedrichstraße, Hackescher Markt), Tiergarten, Charlottenburg, Schöneberg, Kreuzberg and Prenzlauer Berg, OSM ODbL.",
   "tiles": [
     {
       "id": "tegel",
@@ -407,6 +407,234 @@
       "center": [
         52.516,
         13.389184
+      ]
+    },
+    {
+      "id": "charlottenburg_witzleben",
+      "name": "Charlottenburg Witzleben",
+      "grid": [
+        -2,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.300408
+      ]
+    },
+    {
+      "id": "schmargendorf",
+      "name": "Schmargendorf (Grunewald-Rand)",
+      "grid": [
+        -2,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.300408
+      ]
+    },
+    {
+      "id": "kaiserdamm",
+      "name": "Charlottenburg Kaiserdamm",
+      "grid": [
+        -1,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.315204
+      ]
+    },
+    {
+      "id": "wilmersdorf_west",
+      "name": "Wilmersdorf West",
+      "grid": [
+        -1,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.315204
+      ]
+    },
+    {
+      "id": "charlottenburg_zoo",
+      "name": "Charlottenburg Zoo",
+      "grid": [
+        0,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.33
+      ]
+    },
+    {
+      "id": "wilmersdorf_kudamm",
+      "name": "Wilmersdorf Kurfürstendamm Süd",
+      "grid": [
+        0,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.33
+      ]
+    },
+    {
+      "id": "tiergarten",
+      "name": "Tiergarten",
+      "grid": [
+        1,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.344796
+      ]
+    },
+    {
+      "id": "schoeneberg_luetzow",
+      "name": "Schöneberg Lützowplatz",
+      "grid": [
+        1,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.344796
+      ]
+    },
+    {
+      "id": "tiergarten_potsdamer",
+      "name": "Tiergarten Potsdamer Straße",
+      "grid": [
+        2,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.359592
+      ]
+    },
+    {
+      "id": "schoeneberg_nollendorf",
+      "name": "Schöneberg Nollendorfplatz",
+      "grid": [
+        2,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.359592
+      ]
+    },
+    {
+      "id": "potsdamer_platz",
+      "name": "Potsdamer Platz",
+      "grid": [
+        3,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.374388
+      ]
+    },
+    {
+      "id": "kreuzberg_anhalter",
+      "name": "Kreuzberg Anhalter Bahnhof",
+      "grid": [
+        3,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.374388
+      ]
+    },
+    {
+      "id": "kreuzberg_luisenstadt",
+      "name": "Kreuzberg Luisenstadt",
+      "grid": [
+        4,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.389184
+      ]
+    },
+    {
+      "id": "kreuzberg_mehringplatz",
+      "name": "Kreuzberg Mehringplatz",
+      "grid": [
+        4,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.389184
+      ]
+    },
+    {
+      "id": "kreuzberg_oranienstrasse",
+      "name": "Kreuzberg Oranienstraße",
+      "grid": [
+        5,
+        -7
+      ],
+      "center": [
+        52.507,
+        13.40398
+      ]
+    },
+    {
+      "id": "kreuzberg_sued",
+      "name": "Kreuzberg Süd",
+      "grid": [
+        5,
+        -8
+      ],
+      "center": [
+        52.498,
+        13.40398
+      ]
+    },
+    {
+      "id": "prenzlauer_berg_sued",
+      "name": "Prenzlauer Berg Süd",
+      "grid": [
+        6,
+        -2
+      ],
+      "center": [
+        52.552,
+        13.418776
+      ]
+    },
+    {
+      "id": "prenzlauer_berg_mitte",
+      "name": "Prenzlauer Berg Mitte",
+      "grid": [
+        6,
+        -3
+      ],
+      "center": [
+        52.543,
+        13.418776
+      ]
+    },
+    {
+      "id": "prenzlauer_berg_nord",
+      "name": "Prenzlauer Berg Nord",
+      "grid": [
+        6,
+        -4
+      ],
+      "center": [
+        52.534,
+        13.418776
       ]
     }
   ]

@@ -26,6 +26,7 @@ static func install() -> void:
 		"ob_garage": [KEY_G],
 		"ob_weather": [KEY_F2],
 		"ob_gfx": [KEY_F3],
+		"ob_perf": [KEY_F8],
 		"ob_mute": [KEY_F4],
 		"ob_multiplayer": [KEY_F6],
 		"ob_chat": [KEY_T],

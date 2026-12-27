@@ -168,8 +168,10 @@ static func market(ctx: Dictionary) -> Dictionary:
 	var price := int(ctx.get("price", 150))
 	var speaker := "Händler 'Kiste'"
 	var choices: Array[Dictionary] = []
+	var pistol_price := int(ctx.get("pistol_price", 1100))
+	var note := String(ctx.get("note", ""))
 	if not bool(ctx.get("has_pistol", false)):
-		choices.append({"label": "Pistole kaufen (1100 €, Fiktiv)", "action": "market_buy_pistol", "arg": 1100})
+		choices.append({"label": "Pistole kaufen (%d €, Fiktiv)" % pistol_price, "action": "market_buy_pistol", "arg": pistol_price})
 	choices.append({"label": "Munition kaufen (15 Schuss, 150 €)", "action": "market_buy_ammo", "arg": 150})
 	if have > 0:
 		choices.append({"label": "Ware verkaufen (%d × %d € = %d €)" % [have, price, have * price], "action": "market_sell", "arg": have * price})
@@ -181,8 +183,11 @@ static func market(ctx: Dictionary) -> Dictionary:
 		"speaker": speaker, "lines": ["Kiez is Kiez. Ich frag nich, woher die Sachen kommen, und du fragst nich, wohin sie gehen. Fiktives Spiel, Kumpel."],
 		"choices": [{"label": "Verstanden.", "action": "close"}]}})
 	choices.append({"label": "Bis dann.", "action": "close"})
+	var greeting := "Psst. Du hast was für mich? Zeig mal. Heute zahl ich %d € pro Stück." % price
+	if note != "":
+		greeting += " " + note
 	return {
 		"speaker": speaker,
-		"lines": ["Psst. Du hast was für mich? Zeig mal. Heute zahl ich %d € pro Stück." % price],
+		"lines": [greeting],
 		"choices": choices,
 	}

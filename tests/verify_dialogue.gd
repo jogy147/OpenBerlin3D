@@ -170,6 +170,13 @@ func _init() -> void:
 	inst.player.global_position = inst.interior_mgr.exit_building()
 	inst.interior_mgr.shop_ui.hide()
 
+	# Speichern: atomar, Sicherung und Fallback beim Laden
+	inst.state.cash = 4242
+	_check(inst.save_progress(), "save_progress succeeds")
+	_check(inst.save_progress(), "second save keeps a backup without failing")
+	_check(inst.load_progress(), "load_progress reads the saved file")
+	_check(inst.state.cash == 4242, "loaded cash matches saved cash")
+
 	if _failures.is_empty():
 		print("DIALOG_TEST_OK: contacts=%d passant=ok witness=ok door_fade=ok clerk=ok" % inst.traffic_mgr.contacts.size())
 		inst.queue_free()

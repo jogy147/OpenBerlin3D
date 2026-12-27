@@ -1,6 +1,6 @@
 extends SceneTree
 ## Comprehensive automated headless verification for OpenBerlin3D 0.3.
-## Tests: 33-tile Berlin map, 16 missions, U6 SEV buses, working German Ampeln, Baustellen,
+## Tests: 52-tile Berlin map, 16 missions, U6 SEV buses, working German Ampeln, Baustellen,
 ## tree/lamp colliders, enterable Späti (shopping + arcade robbery), A* GPS routing, Audio, HP/Armor & Save/Load.
 
 const State = preload("res://scripts/gameplay/game_state.gd")
@@ -45,7 +45,7 @@ func _init() -> void:
 		await physics_frame
 
 	assert(inst.world_mgr != null, "WorldManager initialized")
-	assert(inst.world_mgr.real_tiles_count == 33, "All 33 real Berlin tiles discovered (got %d)" % inst.world_mgr.real_tiles_count)
+	assert(inst.world_mgr.real_tiles_count == 52, "All 52 real Berlin tiles discovered (got %d)" % inst.world_mgr.real_tiles_count)
 	assert(inst.world_mgr.active_signals.size() > 0, "Working German Ampeln spawned")
 	assert(inst.world_mgr.construction_sites.size() > 0, "Berlin Baustellen spawned")
 	assert(inst.world_mgr.shops.size() >= 6, "Enterable buildings/shops spawned")
