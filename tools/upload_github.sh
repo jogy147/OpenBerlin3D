@@ -7,7 +7,7 @@
 #
 # Aufruf (im Ordner OpenBerlin3D/):
 #   bash tools/upload_github.sh                       # Repo "openberlin3d", privat
-#   REPO=meinname/openberlin3d VISIBILITY=public bash tools/upload_github.sh
+#   REPO=meinname/openberlin3d bash tools/upload_github.sh
 #   TAG=v0.5.0 bash tools/upload_github.sh            # zusätzlich Release mit Dateien
 #
 # Hinweis: .gitignore schließt Tile-GLBs, Blender-Ausgaben und OSM-Rohdaten aus.
@@ -17,7 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 REPO="${REPO:-openberlin3d}"
-VISIBILITY="${VISIBILITY:-private}"   # private | public
+VISIBILITY="${VISIBILITY:-public}"    # public | private
 TAG="${TAG:-}"
 BRANCH="${BRANCH:-main}"
 OUT_DIR="$(cd .. && pwd)"            # Pakete liegen eine Ebene darüber (wie bei build_deb.sh)

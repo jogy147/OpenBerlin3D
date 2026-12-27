@@ -41,7 +41,7 @@ Erweitert von 16 auf **24 zusammenhängende 1-km²-Kacheln** (`art/data/tiles.js
 
 ## 3. Verifizierte Testergebnisse
 - `tests/verify_gameplay.gd`: **PASS** (`24 tiles, 16 missions, 19 cars (U6 SEV ready), 24 peds, 40 Ampeln, 11 Baustellen, 10 shops, 7 garages, A*=20 pts`)
-- `tests/verify_multiplayer.gd`: **PASS** (`Host(Jogy-Host in U6 SEV Bus) <-> Client(Alex-Freund in Pankow RS) synced + Chat verified!`)
+- `tests/verify_multiplayer.gd`: **PASS** (`Host(Host-Spieler in U6 SEV Bus) <-> Client(Gast-Spieler in Pankow RS) synced + Chat verified!`)
 - `tests/verify_preview.gd`: **PASS** (`available=24 loaded=4`, all kit GLBs + tile unloading verified)
 
 ## 4. Spiel starten

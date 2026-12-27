@@ -34,9 +34,9 @@ func _run_test() -> void:
 	client_net.name = "NetworkManager"
 	client_root.add_child(client_net)
 
-	var ok_h: bool = host_net.host_server("Jogy-Host", 24599)
+	var ok_h: bool = host_net.host_server("Host-Spieler", 24599)
 	assert(ok_h, "Host server must bind UDP 24599")
-	var ok_c: bool = client_net.join_server("127.0.0.1", "Alex-Freund", 24599)
+	var ok_c: bool = client_net.join_server("127.0.0.1", "Gast-Spieler", 24599)
 	assert(ok_c, "Client must initiate connection to 127.0.0.1:24599")
 
 	var connected := false
@@ -63,8 +63,8 @@ func _run_test() -> void:
 
 	var h_peers := host_net.get_peer_summaries()
 	var c_peers := client_net.get_peer_summaries()
-	assert(h_peers.size() == 1 and String(h_peers[0].name) == "Alex-Freund", "Host must see friend Alex-Freund (got %s)" % str(h_peers))
-	assert(c_peers.size() == 1 and String(c_peers[0].name) == "Jogy-Host", "Client must see Jogy-Host (got %s)" % str(c_peers))
+	assert(h_peers.size() == 1 and String(h_peers[0].name) == "Gast-Spieler", "Host must see friend Gast-Spieler (got %s)" % str(h_peers))
+	assert(c_peers.size() == 1 and String(c_peers[0].name) == "Host-Spieler", "Client must see Host-Spieler (got %s)" % str(c_peers))
 	assert(String(c_peers[0].vehicle_id) == "berlin_bus_u6", "Client must see Host driving U6 SEV Bus")
 	assert(String(h_peers[0].vehicle_id) == "pankow_coupe", "Host must see Client driving Pankow RS")
 	assert((c_peers[0].pos as Vector3).distance_to(host_pos) < 5.0, "Synced position must match closely")
@@ -79,7 +79,7 @@ func _run_test() -> void:
 			host_got_chat = true
 	assert(client_got_chat and host_got_chat, "Both Host & Client must receive live chat messages")
 
-	print("VERIFY_MULTIPLAYER_OK: Host(Jogy-Host in U6 SEV Bus) <-> Client(Alex-Freund in Pankow RS) synced + Chat verified!")
+	print("VERIFY_MULTIPLAYER_OK: Host(Host-Spieler in U6 SEV Bus) <-> Client(Gast-Spieler in Pankow RS) synced + Chat verified!")
 	client_net.disconnect_mp()
 	host_net.disconnect_mp()
 	host_root.queue_free()
