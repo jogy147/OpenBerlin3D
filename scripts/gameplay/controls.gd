@@ -49,6 +49,8 @@ static func install() -> void:
 		"ob_right": [JOY_AXIS_LEFT_X, 1.0],
 		"ob_forward": [JOY_AXIS_LEFT_Y, -1.0],
 		"ob_backward": [JOY_AXIS_LEFT_Y, 1.0],
+		"ob_camera": [JOY_AXIS_TRIGGER_LEFT, 1.0],   # LT: Kamera wechseln (V)
+		"ob_garage": [JOY_AXIS_TRIGGER_RIGHT, 1.0],  # RT: Garage (G)
 	}
 	for action in axes:
 		var e := InputEventJoypadMotion.new()
@@ -57,19 +59,23 @@ static func install() -> void:
 		if not InputMap.action_has_event(action, e):
 			InputMap.action_add_event(action, e)
 
+	## Belegung: linker Stick = Laufen/Fahren, A = Interagieren, X = Aktion/Waffe,
+	## Y = Springen, B = Bremsen/Aussteigen. Digitalkreuz = Handy, Karte, Waffe wechseln, Taschendiebstahl.
 	var buttons := {
 		"ob_interact": JOY_BUTTON_A,
 		"ob_jump": JOY_BUTTON_Y,
 		"ob_action": JOY_BUTTON_X,
-		"ob_mission": JOY_BUTTON_BACK,
-		"ob_pause": JOY_BUTTON_START,
-		"ob_sprint": JOY_BUTTON_RIGHT_SHOULDER,
 		"ob_brake": JOY_BUTTON_B,
-		"ob_lights": JOY_BUTTON_LEFT_SHOULDER,
-		"ob_forward": JOY_BUTTON_DPAD_UP,
-		"ob_backward": JOY_BUTTON_DPAD_DOWN,
-		"ob_left": JOY_BUTTON_DPAD_LEFT,
-		"ob_right": JOY_BUTTON_DPAD_RIGHT,
+		"ob_eat": JOY_BUTTON_LEFT_SHOULDER,         # LB: Brötchen essen (B auf Tastatur)
+		"ob_rob": JOY_BUTTON_RIGHT_SHOULDER,        # RB: Raub / Klauen (R auf Tastatur)
+		"ob_sprint": JOY_BUTTON_LEFT_STICK,         # Stick-Klick: Sprint
+		"ob_lights": JOY_BUTTON_RIGHT_STICK,        # Stick-Klick rechts: Blinklicht (L)
+		"ob_mission": JOY_BUTTON_BACK,              # Back: Mission starten (M)
+		"ob_pause": JOY_BUTTON_START,               # Start: Pause
+		"ob_phone": JOY_BUTTON_DPAD_UP,             # Digitalkreuz oben: Handy (P)
+		"ob_map": JOY_BUTTON_DPAD_DOWN,             # Digitalkreuz unten: Karte (Tab)
+		"ob_weapon": JOY_BUTTON_DPAD_LEFT,          # Digitalkreuz links: Waffe wechseln (Y)
+		"ob_pickpocket": JOY_BUTTON_DPAD_RIGHT,     # Digitalkreuz rechts: Taschendiebstahl (O)
 	}
 	for action in buttons:
 		var e := InputEventJoypadButton.new()

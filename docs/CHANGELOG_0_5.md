@@ -2,6 +2,10 @@
 
 Alle Figuren, Geschäfte, Gespräche und Missionen sind fiktiv.
 
+## RC2 (1.0.0-rc2)
+- **Xbox-Controller:** Alle Aktionen sind belegt. Stick bewegt, A interagiert, X Aktion, Y springt, B bremst, LB isst, RB raubt, Digitalkreuz für Handy, Karte, Waffe und Taschendiebstahl, Trigger für Kamera und Garage.
+- **Versionsanzeige:** Das HUD zeigt jetzt 1.0 RC1 statt 0.4.
+
 ## RC1 (1.0.0-rc1)
 - **Karte:** 52 Kacheln (+19): Tiergarten, Charlottenburg, Schmargendorf, Wilmersdorf, Schöneberg, Potsdamer Platz, Kreuzberg, Prenzlauer Berg Süd/Mitte/Nord.
 - **Performance:** F8 zeigt FPS, Draw-Calls, geladene Kacheln und Grafikstufe. Sinkt die Bildrate dauerhaft unter 28 FPS, schaltet das Spiel die Grafikstufe automatisch eine Stufe herunter.

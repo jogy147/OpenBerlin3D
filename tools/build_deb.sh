@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds a self-contained Debian/Ubuntu .deb package for OpenBerlin3D 1.0.0 RC1 (amd64)
+# Builds a self-contained Debian/Ubuntu .deb package for OpenBerlin3D 1.0.0 RC2 (amd64)
 # including all 52 Berlin OSM tiles, 9 vehicles (incl. U6 SEV bus), 11 street/Baustellen props,
 # enterable buildings, procedural audio, GTA IV graphics & LAN/Online Multiplayer!
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 OUT_DIR="$(cd "$PROJECT_DIR/.." && pwd)"
-VERSION="1.0.0~rc1+berlin.1"
+VERSION="1.0.0~rc2+berlin.1"
 PKG_NAME="openberlin3d_${VERSION}_amd64.deb"
 BASE_DEB="$OUT_DIR/openberlin3d_0.1.0+berlin.1_amd64.deb"
 WORK="$(mktemp -d /tmp/openberlin3d-deb.XXXXXX)"
@@ -100,8 +100,9 @@ EOF
 chmod 0644 "$WORK/usr/share/doc/openberlin3d/copyright"
 
 cat <<'EOF' | gzip -9n > "$WORK/usr/share/doc/openberlin3d/changelog.gz"
-openberlin3d (1.0.0~rc1+berlin.1) unstable; urgency=medium
+openberlin3d (1.0.0~rc2+berlin.1) unstable; urgency=medium
 
+  * RC2: Xbox controller covers all actions (D-pad phone/map/weapon/pickpocket, LB eat, RB rob, triggers camera/garage).
   * RC1: F8 performance overlay, auto graphics step-down under 28 FPS, atomic saves with backup.
   * Black market prices depend on reputation and police heat.
   * Bakery entrance is a real storefront; clerk sells goods via talk menu.

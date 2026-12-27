@@ -546,7 +546,7 @@ func _make_hud() -> void:
 	var v := VBoxContainer.new()
 	menu.add_child(v)
 	var title := Label.new()
-	title.text = "OPENBERLIN3D 0.3 · PAUSE & MENÜ"
+	title.text = "OPENBERLIN3D 1.0 RC1 · PAUSE & MENÜ"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 20)
 	v.add_child(title)
@@ -1803,7 +1803,7 @@ func _update_hud() -> void:
 	var online_str := (" · 🟢 Online (%d)" % (net_mgr.peers.size() + 1)) if (net_mgr and net_mgr.is_connected_mp) else ""
 	var tv_str := (" | 📺 %d TVs" % int(state.inventory.get("stolen_tvs", 0))) if int(state.inventory.get("stolen_tvs", 0)) > 0 else ""
 	var food_cnt := int(state.inventory.get("broetchen", 0)) + int(state.inventory.get("brot", 0))
-	hud_left.text = "OPENBERLIN3D 0.4 · %s · %d FPS (%s)%s\nGeld: %d € | Ruf: %d | HP: %d | Weste: %d | %02d:%02d\nFahndung: %s | Ausrüstung: %s | 🥐 %d%s\nWetter: %s | %d Kacheln · %d Läden · © OSM (ODbL)" % [
+	hud_left.text = "OPENBERLIN3D 1.0 RC1 · %s · %d FPS (%s)%s\nGeld: %d € | Ruf: %d | HP: %d | Weste: %d | %02d:%02d\nFahndung: %s | Ausrüstung: %s | 🥐 %d%s\nWetter: %s | %d Kacheln · %d Läden · © OSM (ODbL)" % [
 		district, fps, GFX_NAMES[gfx_profile], online_str, state.cash, state.reputation, int(state.health), int(state.armor), clock_hr, clock_min,
 		stars, state.weapon_label(), food_cnt, tv_str, WEATHER_NAMES[weather_mode], world_mgr.real_tiles_count, world_mgr.shops.size()
 	]
